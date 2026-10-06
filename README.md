@@ -1,6 +1,7 @@
 # Predicting Video Game Sales Success
 
 **COMP 641: Fundamentals of Data Science, CSUN, Fall 2026**
+
 Federico Bailaque · Joseph Held · Farid Koushaneh · Moe Nasir
 
 **Main question:** Can basic game data help predict whether a game becomes a hit?
