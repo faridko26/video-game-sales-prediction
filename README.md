@@ -20,9 +20,9 @@ Federico Bailaque · Joseph Held · Farid Koushaneh · Moe Nasir
 │   └── 05_evaluation.ipynb
 ├── src/              # Reusable code shared by notebooks           
 │   ├── scrape_vgchartz.py  # VGChartz scraper
-│   ├── clean.py            # Cleaning functions
-│   ├── features.py         # Target label and features
-│   └── model.py            # Train/test split and evaluation
+│   ├──             
+│   ├──          
+│   └──            
 ├── reports/
 │   ├── figures/      # Saved charts for slides and report
 │   ├── proposal/     # Proposal slides
@@ -34,13 +34,6 @@ Federico Bailaque · Joseph Held · Farid Koushaneh · Moe Nasir
 └── README.md
 ```
 
-## Setup
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
 
 ## Workflow
 
