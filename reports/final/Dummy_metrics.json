@@ -1,0 +1,19 @@
+{
+    "model": "Dummy",
+    "accuracy": 0.9245683930942895,
+    "precision_hit": 0.0,
+    "recall_hit": 0.0,
+    "f1_hit": 0.0,
+    "roc_auc": 0.5,
+    "average_precision": 0.07543160690571049,
+    "confusion_matrix": [
+        [
+            3481,
+            0
+        ],
+        [
+            284,
+            0
+        ]
+    ]
+}

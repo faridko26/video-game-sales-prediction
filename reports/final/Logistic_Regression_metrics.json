@@ -1,0 +1,19 @@
+{
+    "model": "Logistic_Regression",
+    "accuracy": 0.9224435590969455,
+    "precision_hit": 0.42857142857142855,
+    "recall_hit": 0.08450704225352113,
+    "f1_hit": 0.1411764705882353,
+    "roc_auc": 0.8075230324781206,
+    "average_precision": 0.27296746625049256,
+    "confusion_matrix": [
+        [
+            3449,
+            32
+        ],
+        [
+            260,
+            24
+        ]
+    ]
+}
