@@ -37,11 +37,36 @@ Federico Bailaque · Joseph Held · Farid Koushaneh · Moe Nasir
 
 ## Workflow
 
-1. **Collect:** 
-2. **Clean:** 
-3. **Explore:**
-4. **Model:** 
-5. **Evaluate:**
+## Project Overview
+
+This project investigates whether video game sales success can be predicted using historical game information and machine learning.
+
+Using a dataset collected from VGChartz, we analyze relationships between game characteristics and reported sales performance. The project focuses on identifying patterns that may help distinguish commercially successful games from less successful releases.
+
+Our approach includes data preprocessing, exploratory data analysis, feature engineering, machine learning, and model evaluation.
+
+## Research Questions
+
+1. Can video game characteristics predict commercial success?
+2. Which features are most strongly associated with higher sales?
+3. How accurately can machine learning models classify successful games?
+4. Which classification algorithm performs best?
+5. How does class imbalance affect prediction performance?
+
+## Definition of Success
+
+For this project, a successful video game is defined as a game with at least 1 million reported units sold.
+
+- Successful (1): Sales >= 1 million units
+- Unsuccessful (0): Sales < 1 million units
+
+Games without reported sales are excluded from supervised model training because their actual success category is unknown.
+
+This threshold provides a consistent classification target, although it does not account for development budgets or profitability.
+
+## Project Workflow
+
+### 1. Data Collection
 
    
 ## Team conventions
