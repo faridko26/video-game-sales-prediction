@@ -78,3 +78,15 @@ This threshold provides a consistent classification target, although it does not
 ## Data source
 
 Sales data scraped from [VGChartz](https://www.vgchartz.com/) for educational use. VGChartz figures are estimates, not official sales numbers, and digital sales are largely missing.
+
+## Reproducing the Analysis
+
+The raw VGChartz dataset is already included in `data/raw/`. The scraper does not need to be rerun.
+
+### Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
