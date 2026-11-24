@@ -2,3 +2,6 @@
 data/raw/html_cache/
 .venv/
 models/
+__pycache__/
+*.py[cod]
+.DS_Store

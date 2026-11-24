@@ -1,0 +1,92 @@
+{
+  "dataset_sha256": "c8c51cb62b4c4a1e24080e5cd8dc399ba7a7ac4a17bcf4cefe365f998c8ff0e7",
+  "features": [
+    "Console",
+    "Publisher",
+    "Developer",
+    "genre",
+    "release_year"
+  ],
+  "success_rule": "sales_m >= 1.0",
+  "split": {
+    "train": {
+      "rows": 12048,
+      "hits": 988,
+      "hit_rate": 0.08200531208499336,
+      "min_year": 1977,
+      "max_year": 2010
+    },
+    "validation": {
+      "rows": 3012,
+      "hits": 226,
+      "hit_rate": 0.0750332005312085,
+      "min_year": 2010,
+      "max_year": 2013
+    },
+    "test": {
+      "rows": 3765,
+      "hits": 284,
+      "hit_rate": 0.07543160690571049,
+      "min_year": 2013,
+      "max_year": 2020
+    }
+  },
+  "cutoffs": {
+    "Logistic_Regression": 0.6192062280188545,
+    "Random_Forest": 0.5307162569610592
+  },
+  "model_selected_on_validation": "Random_Forest",
+  "selection_metric": "hit F1; ties use highest cutoff",
+  "training_warnings": {
+    "Logistic_Regression": [],
+    "Random_Forest": []
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "model_parameters": {
+    "Logistic_Regression": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 5000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "saga",
+      "tol": 0.001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "Random_Forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 18,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 150,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "refit_after_threshold_selection": false
+}
