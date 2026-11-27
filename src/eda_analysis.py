@@ -81,4 +81,89 @@ plt.tight_layout()
 plt.savefig(FIGURES / "release_trends.png", dpi=300)
 plt.close()
 
+correlation_data = df[["release_year", "sales_m", "hit"]]
+
+plt.figure(figsize=(8, 6))
+sns.heatmap(
+    correlation_data.corr(),
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f",
+    vmin=-1,
+    vmax=1,
+    linewidths=0.5
+)
+plt.title("Correlation Between Numerical Variables")
+plt.tight_layout()
+plt.savefig(FIGURES / "correlation_heatmap.png", dpi=300)
+plt.close()
+
+top_genres = df["genre"].value_counts().head(10).index
+
+genre_data = df[
+    df["genre"].isin(top_genres) & (df["sales_m"] > 0)
+]
+
+plt.figure(figsize=(12, 7))
+sns.boxplot(
+    data=genre_data,
+    x="sales_m",
+    y="genre",
+    order=top_genres
+)
+plt.xscale("log")
+plt.title("Video Game Sales Distribution by Genre")
+plt.xlabel("Sales (Millions of Units, Log Scale)")
+plt.ylabel("Genre")
+plt.tight_layout()
+plt.savefig(FIGURES / "sales_by_genre_boxplot.png", dpi=300)
+plt.close()
+
+genre_stats = df.groupby("genre")["hit"].agg(
+    ["mean", "count"]
+)
+
+genre_stats = genre_stats[
+    genre_stats["count"] >= 50
+]
+
+genre_success = genre_stats.sort_values(
+    "mean", ascending=False
+).head(10)
+
+plt.figure(figsize=(10, 6))
+sns.barplot(
+    x=genre_success["mean"] * 100,
+    y=genre_success.index
+)
+plt.title("Top 10 Genres by Sales Success Rate")
+plt.xlabel("Success Rate (%)")
+plt.ylabel("Genre")
+plt.tight_layout()
+plt.savefig(FIGURES / "genre_success_rates.png", dpi=300)
+plt.close()
+
+raw_data = pd.read_csv(
+    ROOT / "data" / "raw" / "vgchartz_raw.csv"
+)
+
+missing_percent = (
+    raw_data.isnull().mean() * 100
+).sort_values(ascending=False)
+
+missing_percent = missing_percent[missing_percent > 0]
+
+plt.figure(figsize=(11, 7))
+sns.barplot(
+    x=missing_percent.values,
+    y=missing_percent.index
+)
+plt.title("Missing Values in the Original Dataset")
+plt.xlabel("Missing Values (%)")
+plt.ylabel("Variables")
+plt.xlim(0, 100)
+plt.tight_layout()
+plt.savefig(FIGURES / "missing_values.png", dpi=300)
+plt.close()
+
 print("EDA graphs saved successfully to reports/figures/")
